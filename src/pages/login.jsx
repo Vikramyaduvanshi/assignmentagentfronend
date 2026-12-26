@@ -46,7 +46,10 @@ export function Login() {
       // profile milte hi PublicRoute apne aap "/" pe bhej dega
       const ok = await fetchProfile();
 
-      if (!ok) setError("Signed in, but your profile could not be loaded. Try again.");
+      if (!ok) {
+          setError("Signed in, but your profile could not be loaded. Try again.");
+         return; // yahan rukna zaroori hai
+         }
       window.location.assign("/"); 
     } catch {
       setError("Server is not reachable. Check that the backend is running.");
