@@ -45,11 +45,11 @@ export function Login() {
       // cookie set ho gayi, ab profile load karo.
       // profile milte hi PublicRoute apne aap "/" pe bhej dega
       const ok = await fetchProfile("profile");
-      console.log(ok)
+      console.log(ok,"ok in logn page")
 
       if (!ok) {
         setError("Signed in, but your profile could not be loaded. Try again.");
-        return
+        return;
       }
       window.location.assign("/"); 
     } catch {

@@ -10,23 +10,25 @@ export function Authprovider({ children }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  async function fetchProfile(profile) {            // signal optional hai
+  async function fetchProfile(signal) {            // signal optional hai
     try {
       const res = await fetch(`${Base}/auth8178/profile`, {
         method: "POST",
         credentials: "include",            // cookies bhejne ke liye zaroori
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ profile: "profile" }),
-        profile
+        signal
         ,
       });
 
       if (!res.ok) throw new Error(`Profile fetch failed (${res.status})`);
+     
 
       const data = await res.json();
+       console.log(data, "profile in fetchprofile")
       setProfile(data.result);  
-       setError(null); 
-      return true          
+      setError(null); 
+      return data
      
     } catch (err) {
       if (err.name !== "AbortError") setError(err.message);
