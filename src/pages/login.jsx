@@ -2,8 +2,8 @@ import { useState, useContext } from "react";
 import "./Login.css";
 import { Base } from "../api.js";
 import { Authcontext } from "../authcontext/Authcontext.jsx";
-
-const API_BASE = import.meta.env.VITE_API_BASE ?? Base;
+//  import.meta.env.VITE_API_BASE ??
+const API_BASE = Base;
 const LOGIN_URL = `${API_BASE}/auth8178/login`;
 
 function readError(data, status) {
@@ -44,7 +44,7 @@ export function Login() {
 
       // cookie set ho gayi, ab profile load karo.
       // profile milte hi PublicRoute apne aap "/" pe bhej dega
-      const ok = await fetchProfile("profile");
+      const ok = await fetchProfile();
       console.log(ok,"ok in logn page")
 
       if (!ok) {
