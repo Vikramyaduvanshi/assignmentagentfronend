@@ -10,11 +10,13 @@
   --radius: 6px;
 
   min-height: 100vh;
+  min-height: 100dvh;
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   font-family: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--ink);
   background: #fff;
+  overflow-x: hidden;
 }
 
 .login *,
@@ -31,7 +33,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 40px;
+  gap: 36px;
 }
 
 .login__brand {
@@ -128,7 +130,7 @@
   list-style: none;
   font-family: "Caveat", cursive;
   font-weight: 500;
-  font-size: 1.375rem;
+  font-size: clamp(1.15rem, 1.5vw, 1.375rem);
   line-height: 32px;
   color: var(--ink);
   background-image: repeating-linear-gradient(
@@ -142,7 +144,8 @@
 
 .sheet__remarks li {
   margin: 0;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 @keyframes ring-draw {
@@ -270,7 +273,7 @@
   cursor: progress;
 }
 
-/* ---------- small screens: aside becomes a slim header ---------- */
+/* ---------- tablets / medium screens ---------- */
 
 @media (max-width: 1000px) {
   .login {
@@ -279,12 +282,104 @@
   }
 
   .login__aside {
-    padding: 18px 24px;
+    padding: 28px 24px 32px;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
   }
 
-  .login__headline,
+  .login__headline {
+    max-width: 24ch;
+    font-size: clamp(1.65rem, 4vw, 2.25rem);
+  }
+
   .sheet {
-    display: none;
+    width: min(100%, 440px);
+    text-align: left;
+    transform: none;
+  }
+
+  .login__main {
+    padding: 28px 24px 40px;
+    align-items: start;
+  }
+}
+
+/* ---------- mobile screens ---------- */
+
+@media (max-width: 600px) {
+  .login__aside {
+    padding: 20px 16px 24px;
+    gap: 16px;
+  }
+
+  .login__brand {
+    font-size: 1.125rem;
+  }
+
+  .login__headline {
+    font-size: 1.5rem;
+    max-width: 20ch;
+  }
+
+  .sheet {
+    padding: 18px 16px 16px 44px;
+  }
+
+  .sheet::before {
+    left: 30px;
+  }
+
+  .sheet__title {
+    max-width: calc(100% - 70px);
+    font-size: 0.95rem;
+  }
+
+  .sheet__score,
+  .sheet__marks {
+    top: 10px;
+    right: 10px;
+    width: 64px;
+    height: 64px;
+  }
+
+  .sheet__marks {
+    font-size: 1.5rem;
+  }
+
+  .sheet__remarks {
+    margin-top: 38px;
+    font-size: 1.1rem;
+    line-height: 28px;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 27px,
+      var(--rule) 27px,
+      var(--rule) 28px
+    );
+  }
+
+  .login__main {
+    padding: 24px 16px 36px;
+  }
+
+  .login__title {
+    font-size: 1.75rem;
+  }
+
+  .login__sub {
+    margin-bottom: 20px;
+    font-size: 0.9375rem;
+  }
+
+  .login__input {
+    height: 46px;
+    font-size: 16px;
+  }
+
+  .login__submit {
+    height: 48px;
   }
 }
 

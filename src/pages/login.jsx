@@ -77,6 +77,7 @@ export function Login() {
           <ul className="sheet__remarks">
             <li>AI check: no AI traces found.</li>
             <li>Copy check: no match with others.</li>
+            <li>Video check: see proper what students explaining.</li>
             <li>Mistake: password is not hashed.</li>
             <li>Mistake: empty form is accepted.</li>
             <li>Fix: use bcrypt, validate inputs.</li>
