@@ -5,7 +5,7 @@ import axios from "axios";
 import { Base } from "../api.js";
 import "./Checking.css";
 
-const POLL_MS = 2500;
+const POLL_MS = 10000;
 
 // remarks ek paragraph mein "1. ... 2. ... 3. ..." aate hain, unhe alag lines mein todta hai
 function splitRemarks(text) {
@@ -54,6 +54,7 @@ export function Checking() {
 
                 fails = 0
                 setConnErr(false)
+                console.log(res)
                 setJob(res.data)
                 if (res.data.status === "completed") return   // polling yahin band
             } catch (e) {
