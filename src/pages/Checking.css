@@ -298,3 +298,21 @@
     transition: none;
   }
 }
+
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 12px;
+}
+
+.stats .stats__pending {
+    background: #fff7ed;
+    border: 1px solid #fdba74;
+    border-radius: 8px;
+}
+
+.stats .stats__pending dt,
+.stats .stats__pending dd {
+    color: #c2410c;
+}

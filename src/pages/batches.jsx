@@ -98,7 +98,7 @@ export function Batches() {
                                 />
                                 <span className="batch__name">{b.name.trim()}</span>
                                 <span className="batch__status">{b.batches_status}</span>
-                                <span className="batch__count">Count {b.count ?? 0}</span>
+                                <span className="batch__count">Total_students {b.count ?? 0}</span>
                             </label>
                         </li>
                     )

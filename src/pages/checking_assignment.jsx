@@ -102,8 +102,9 @@ export function Checking() {
     let done = job?.done ?? 0
     let skipped = job?.skipped ?? 0
     let completed = job?.status === "completed"
+    let notSubmit = job?.not_submit 
     let percent = total > 0 ? Math.min(100, Math.round((done / total) * 100)) : completed ? 100 : 0
-
+console.log(notSubmit)
     let term = q.trim()
     let shown = term
         ? results.filter((r) => String(r.admission_id).includes(term) || String(r.student_id).includes(term))
@@ -114,7 +115,7 @@ export function Checking() {
     else if (!job) statusText = "Connecting to the check…"
     else if (!completed) statusText = "Reading submissions and writing marks. You can keep this page open."
     else if (total === 0) statusText = "Nothing to check. No pending assignment with a submission link was found."
-    else statusText = `All done. ${results.length} marked, ${errors.length} failed, ${skipped} not submitted.`
+    else statusText = `All done. ${results.length} marked, ${errors.length} failed, ${skipped} skipped, ${notSubmit} not submitted.`
 
     return (
         <div className="checking">
@@ -156,7 +157,11 @@ export function Checking() {
                         <dl className="stats">
                             <div><dt>Marked</dt><dd>{results.length}</dd></div>
                             <div><dt>Failed</dt><dd>{errors.length}</dd></div>
-                            <div><dt>Not submitted</dt><dd>{skipped}</dd></div>
+                            <div><dt>Skipped</dt><dd>{skipped}</dd></div>
+                            <div className={notSubmit > 0 ? "stats__pending" : undefined}>
+                                <dt>Not submitted</dt>
+                                <dd>{notSubmit}</dd>
+                            </div>
                         </dl>
                     </section>
                 )}
