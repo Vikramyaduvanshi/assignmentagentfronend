@@ -102,7 +102,7 @@ export function Checking() {
     let done = job?.done ?? 0
     let skipped = job?.skipped ?? 0
     let completed = job?.status === "completed"
-    let notSubmit = job?.not_submit 
+    let notSubmit = job?.not_submit
     let percent = total > 0 ? Math.min(100, Math.round((done / total) * 100)) : completed ? 100 : 0
 console.log(notSubmit)
     let term = q.trim()
